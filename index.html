@@ -69,6 +69,46 @@ select#lang{border:1.5px solid #BCD0E2;background:#fff;color:#2E6A9A;border-radi
 body.ja{font-family:"Yu Gothic","Hiragino Sans","Meiryo","Segoe UI",sans-serif}
 body.ja h1,body.ja h2,body.ja h3{font-family:"Yu Mincho","Hiragino Mincho ProN","MS PMincho",serif}
 @media(max-width:760px){nav{display:none}.about{grid-template-columns:1fr;text-align:center}section{padding:60px 0}.hero{padding:60px 0 70px}}
+
+#implante .card{position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,opacity .7s}
+#implante .card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(46,106,154,.14)}
+.stage{height:92px;margin:-6px -6px 16px;background:linear-gradient(180deg,#EAF3FB,#F5F9FD);border-radius:16px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage svg{max-width:150px;overflow:visible}
+.stage use,.stage symbol path{fill:#fff;stroke:#2E6A9A;stroke-width:1.5;stroke-linejoin:round}
+.stage .gap{fill:none;stroke:#8FB4D3;stroke-dasharray:3 3}
+.stage .gum{fill:none;stroke:#BCD0E2;stroke-width:2;stroke-linecap:round}
+.stage .a-bone{fill:#E4EEF7;stroke:#8FB4D3;stroke-width:1.5}
+.stage .a-smile{fill:none;stroke:#2E6A9A;stroke-width:4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+.stage .eye{fill:#2E6A9A}.stage .a-spark{fill:#4A86B8}
+.stage .a-crumb{fill:none;stroke:#4A86B8;stroke-width:2;stroke-linecap:round;opacity:0}
+.stage g[class^=a-]{transform-box:fill-box}
+.stage .a-l,.stage .a-r{transform-origin:50% 100%}
+.stage .a-bone{transform-box:fill-box;transform-origin:50% 100%}
+.stage .a-spark{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+.js .rv{opacity:0;transform:translateY(22px)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv:nth-child(2){transition-delay:.1s}.js .rv:nth-child(3){transition-delay:.2s}.js .rv:nth-child(4){transition-delay:.3s}
+.in .a-up{animation:up 2.6s ease-in-out infinite}
+.in .a-lo{animation:lo 2.6s ease-in-out infinite}
+.in .a-crumb{animation:crumb 2.6s ease-in-out infinite}
+.in .a-l{animation:inl 3.4s ease-in-out infinite alternate}
+.in .a-r{animation:inr 3.4s ease-in-out infinite alternate}
+.in .a-bone{animation:bone 3.4s ease-in-out infinite alternate}
+.in .gap{animation:pulse 2s ease-in-out infinite}
+.in .a-smile{animation:smile 3s ease-in-out infinite}
+.in .a-spark{animation:spark 3s ease-in-out infinite}
+.card:hover .a-smile{stroke:#4A86B8}
+}
+@keyframes up{0%,100%{transform:translateY(0)}45%,60%{transform:translateY(7px)}}
+@keyframes lo{0%,100%{transform:translateY(0)}45%,60%{transform:translateY(-7px)}}
+@keyframes crumb{0%,45%{opacity:0}55%{opacity:1;transform:translateY(-4px)}100%{opacity:0;transform:translateY(-9px)}}
+@keyframes inl{from{transform:rotate(0)}to{transform:rotate(14deg) translateX(3px)}}
+@keyframes inr{from{transform:rotate(0)}to{transform:rotate(-14deg) translateX(-3px)}}
+@keyframes bone{from{transform:scaleY(1)}to{transform:scaleY(.45)}}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes smile{0%{stroke-dashoffset:100}50%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+@keyframes spark{0%,40%{transform:scale(0) rotate(0);opacity:0}60%{transform:scale(1.2) rotate(45deg);opacity:1}100%{transform:scale(0) rotate(90deg);opacity:0}}
 </style>
 </head>
 <body>
@@ -95,9 +135,9 @@ body.ja h1,body.ja h2,body.ja h3{font-family:"Yu Mincho","Hiragino Mincho ProN",
   </div>
 </div></section>
 
-<section id="implante"><div class="wrap">
+<section id="implante"><div class="wrap"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="dente" viewBox="0 0 22 32" overflow="visible"><path d="M11 2C5 0 1 4 1 10c0 7 3 10 4 17 1 4 4 4 5-1 .7-3 1.3-3 2 0 1 5 4 5 5 1 1-7 4-10 4-17 0-6-4-10-10-8z"/></symbol></defs></svg>
   <div class="head"><div class="tag" data-i18n="treat_tag">O tratamento</div><h2 data-i18n="treat_h2">Por que repor o dente perdido?</h2></div>
-  <div class="grid"><div class="card"><h3 data-i18n="c1_h">Mastigação</h3><p data-i18n="c1_p">A falta de dentes pode dificultar a mastigação e sobrecarregar os demais.</p></div><div class="card"><h3 data-i18n="c2_h">Dentes vizinhos</h3><p data-i18n="c2_p">Com o tempo, os dentes ao redor podem se deslocar para o espaço vazio.</p></div><div class="card"><h3 data-i18n="c3_h">Osso da região</h3><p data-i18n="c3_p">Sem o dente, o osso onde ele ficava pode diminuir.</p></div><div class="card"><h3 data-i18n="c4_h">Sorriso e confiança</h3><p data-i18n="c4_p">Repor o dente ajuda no sorriso e na segurança ao falar e comer.</p></div></div>
+  <div class="grid"><div class="card rv"><div class="stage" aria-hidden="true"><svg viewBox="0 0 120 76" width="100%" height="100%"><g class="a-up"><g transform="translate(49 6)"><g transform="translate(0 32) scale(1 -1)"><use width="22" height="32" href="#dente"/></g></g></g><g class="a-lo"><g transform="translate(49 40)"><use width="22" height="32" href="#dente"/></g></g><path class="a-crumb" d="M30 38h3M88 36h3" /></svg></div><h3 data-i18n="c1_h">Mastigação</h3><p data-i18n="c1_p">A falta de dentes pode dificultar a mastigação e sobrecarregar os demais.</p></div><div class="card rv"><div class="stage" aria-hidden="true"><svg viewBox="0 0 120 76" width="100%" height="100%"><g transform="translate(49 30)"><use width="22" height="32" href="#dente" class="gap"/></g><g class="a-l"><g transform="translate(16 30)"><use width="22" height="32" href="#dente"/></g></g><g class="a-r"><g transform="translate(82 30)"><use width="22" height="32" href="#dente"/></g></g><path d="M6 64h108" class="gum"/></svg></div><h3 data-i18n="c2_h">Dentes vizinhos</h3><p data-i18n="c2_p">Com o tempo, os dentes ao redor podem se deslocar para o espaço vazio.</p></div><div class="card rv"><div class="stage" aria-hidden="true"><svg viewBox="0 0 120 76" width="100%" height="100%"><g transform="translate(16 18)"><use width="22" height="32" href="#dente"/></g><g transform="translate(82 18)"><use width="22" height="32" href="#dente"/></g><g transform="translate(49 18)"><use width="22" height="32" href="#dente" class="gap"/></g><rect class="a-bone" x="8" y="52" width="104" height="20" rx="7"/></svg></div><h3 data-i18n="c3_h">Osso da região</h3><p data-i18n="c3_p">Sem o dente, o osso onde ele ficava pode diminuir.</p></div><div class="card rv"><div class="stage" aria-hidden="true"><svg viewBox="0 0 120 76" width="100%" height="100%"><circle cx="44" cy="26" r="3.2" class="eye"/><circle cx="76" cy="26" r="3.2" class="eye"/><path class="a-smile" d="M28 40Q60 72 92 40" pathLength="100"/><path class="a-spark" d="M101 12l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z"/></svg></div><h3 data-i18n="c4_h">Sorriso e confiança</h3><p data-i18n="c4_p">Repor o dente ajuda no sorriso e na segurança ao falar e comer.</p></div></div>
   <p data-i18n="treat_note" style="text-align:center;color:var(--mute);margin-top:30px;font-weight:300">O implante é um pino de titânio colocado no osso, com anestesia local, que serve de base para a coroa. Nem todos os casos são indicados: por isso, a avaliação vem primeiro.</p>
 </div></section>
 
@@ -156,5 +196,10 @@ var PERFIS={instagram:"https://www.instagram.com/dr.fredericomg/",tiktok:"https:
 var h="";if(PERFIS.instagram)h+='<a class="btn out" style="margin:6px" href="'+PERFIS.instagram+'">Instagram</a>';
 if(PERFIS.tiktok)h+='<a class="btn out" style="margin:6px" href="'+PERFIS.tiktok+'">TikTok</a>';
 document.getElementById("redes").innerHTML=h;
+</script>
+<script>
+(function(){var d=document.documentElement;if(!("IntersectionObserver" in window))return;d.classList.add("js");
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}})},{threshold:.35});
+document.querySelectorAll(".rv").forEach(function(n){o.observe(n)})})();
 </script>
 </body></html>
