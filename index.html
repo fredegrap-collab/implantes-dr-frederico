@@ -339,7 +339,7 @@ var nav=(navigator.language||"pt").slice(0,2).toLowerCase();
 setLang(saved||(I18N[nav]?nav:"pt"));
 document.getElementById("lang").addEventListener("change",function(){setLang(this.value);});
 // Cole aqui os endereços dos seus perfis (aparecem na seção Contato quando preenchidos)
-var PERFIS={instagram:"https://www.instagram.com/dr.fredericomg/",tiktok:"https://www.tiktok.com/@dr.fredericomg"};
+var PERFIS={instagram:"https://www.instagram.com/dr.fredericomg/",tiktok:""};
 var h="";if(PERFIS.instagram)h+='<a class="btn out" style="margin:6px" href="'+PERFIS.instagram+'">Instagram</a>';
 if(PERFIS.tiktok)h+='<a class="btn out" style="margin:6px" href="'+PERFIS.tiktok+'">TikTok</a>';
 document.getElementById("redes").innerHTML=h;
