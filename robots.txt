@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fredegrap-collab.github.io/implantes-dr-frederico/sitemap.xml
